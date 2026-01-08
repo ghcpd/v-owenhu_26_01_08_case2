@@ -1,0 +1,95 @@
+{
+  "summary": "Security hardening report for input.py",
+  "issues": [
+    {
+      "id": "S001",
+      "title": "Hard-coded secrets",
+      "severity": "high",
+      "finding": "DB_PASSWORD, API_KEY, and SECRET_KEY were hard-coded in the source.",
+      "location": "top-level variables in input.py",
+      "recommendation": "Move secrets to environment variables or secret manager; avoid embedding secrets in code or logs.",
+      "status": "fixed",
+      "mitigation": "Secrets are now read from environment variables (DB_PASSWORD, API_KEY, SECRET_KEY)."
+    },
+    {
+      "id": "S002",
+      "title": "Printing secrets to stdout",
+      "severity": "medium",
+      "finding": "The original code printed API_KEY and DB_PASSWORD in main().",
+      "location": "main() in input.py",
+      "recommendation": "Do not print secrets; print masked configuration status instead.",
+      "status": "fixed",
+      "mitigation": "main() now prints whether the API key or DB is configured rather than values."
+    },
+    {
+      "id": "S003",
+      "title": "SQL injection / unsafe queries",
+      "severity": "high",
+      "finding": "User authentication and creation used Python f-strings to construct SQL queries.",
+      "location": "UserManager.authenticate_user/create_user",
+      "recommendation": "Use parameterized queries and initialize DB schema with typed columns.",
+      "status": "fixed",
+      "mitigation": "All database interactions use parameterized queries and DB initialization ensures schema."
+    },
+    {
+      "id": "S004",
+      "title": "Insecure password hashing (MD5)",
+      "severity": "high",
+      "finding": "Passwords were hashed with MD5, which is cryptographically broken.",
+      "location": "create_user in original input.py",
+      "recommendation": "Use a KDF like PBKDF2, bcrypt, or Argon2 with salt and sufficient iterations.",
+      "status": "fixed",
+      "mitigation": "Implemented PBKDF2-HMAC-SHA256 with unique salt and 100000 iterations."
+    },
+    {
+      "id": "S005",
+      "title": "Unsafe deserialization and eval",
+      "severity": "high",
+      "finding": "Usage of pickle.load and eval() allows remote code execution if fed malicious input.",
+      "location": "DataProcessor.load_config, process_user_input",
+      "recommendation": "Replace pickle with JSON for config; use ast.literal_eval for literal input parsing or remove eval entirely.",
+      "status": "fixed",
+      "mitigation": "load_config/save_config now use JSON; process_user_input uses ast.literal_eval and logs on failure."
+    },
+    {
+      "id": "S006",
+      "title": "Shell injection / unsafe subprocess usage",
+      "severity": "medium",
+      "finding": "subprocess.check_output was invoked with shell=True to run 'cat', which can be abused.",
+      "location": "DataProcessor.execute_command",
+      "recommendation": "Avoid shell=True; prefer direct file operations or subprocess with args and no shell.",
+      "status": "fixed",
+      "mitigation": "execute_command replaced with read_file_content which reads files directly."
+    },
+    {
+      "id": "S007",
+      "title": "Unsafe temp file creation",
+      "severity": "medium",
+      "finding": "Temp files were created using predictable random filenames in /tmp.",
+      "location": "DataProcessor.create_temp_file",
+      "recommendation": "Use tempfile.mkstemp or NamedTemporaryFile with appropriate flags in system temp dir.",
+      "status": "fixed",
+      "mitigation": "create_temp_file uses tempfile.mkstemp safely."
+    },
+    {
+      "id": "S008",
+      "title": "Path traversal and missing upload dir checks",
+      "severity": "medium",
+      "finding": "FileUploader wrote files directly using os.path.join without path validation or creating directories.",
+      "location": "FileUploader.upload_file/download_file",
+      "recommendation": "Validate filenames to prevent path traversal and ensure upload directory exists.",
+      "status": "fixed",
+      "mitigation": "Added path sanitization and ensured upload_dir exists; checks prevent path traversal."
+    },
+    {
+      "id": "S009",
+      "title": "Logging secrets",
+      "severity": "medium",
+      "finding": "Logger.log_error included DB_PASSWORD in log entries.",
+      "location": "Logger.log_error",
+      "recommendation": "Avoid logging secrets; use structured logging and redact sensitive fields.",
+      "status": "fixed",
+      "mitigation": "Replaced ad-hoc file logging with Python logging and removed secrets from log messages."
+    }
+  ]
+}

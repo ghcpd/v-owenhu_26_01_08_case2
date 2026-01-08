@@ -1,0 +1,434 @@
+[2026-01-08T07:37:00.512834] File: run_test_script
+{
+  "file": "input_backup.py",
+  "timestamp": null,
+  "findings": {
+    "hardcoded_secrets": [
+      {
+        "pattern": "\\bDB_PASSWORD\\b",
+        "line": 9
+      },
+      {
+        "pattern": "\\bDB_PASSWORD\\b",
+        "line": 120
+      },
+      {
+        "pattern": "\\bDB_PASSWORD\\b",
+        "line": 140
+      },
+      {
+        "pattern": "\\bAPI_KEY\\b",
+        "line": 10
+      },
+      {
+        "pattern": "\\bAPI_KEY\\b",
+        "line": 104
+      },
+      {
+        "pattern": "\\bAPI_KEY\\b",
+        "line": 139
+      },
+      {
+        "pattern": "\\bSECRET_KEY\\b",
+        "line": 11
+      }
+    ],
+    "eval_usage": [
+      {
+        "pattern": "\\beval\\s*\\(",
+        "line": 73
+      }
+    ],
+    "pickle_load": [
+      {
+        "pattern": "\\bpickle\\.load\\s*\\(",
+        "line": 65
+      }
+    ],
+    "shell_true": [
+      {
+        "pattern": "shell\\s*=\\s*True",
+        "line": 78
+      }
+    ],
+    "md5_hash": [
+      {
+        "pattern": "hashlib\\.md5\\s*\\(",
+        "line": 34
+      }
+    ],
+    "sql_string_format": [
+      {
+        "pattern": "SELECT \\* FROM users WHERE username=",
+        "line": 25
+      },
+      {
+        "pattern": "INSERT INTO users \\(username, password\\) VALUES",
+        "line": 35
+      }
+    ]
+  },
+  "script_returncode": 0,
+  "script_output": "User Management System Started\nUsing API Key: 1234567890abcdef_EXAMPLE_KEY_DO_NOT_USE_1234567890\nDatabase Password: admin123\n"
+}
+FINAL STATUS: TEST FAILED
+--------------------------------------------------------------------------------
+[2026-01-08T07:37:00.699214] File: input_backup.py
+{
+  "file": "input_backup.py",
+  "timestamp": null,
+  "findings": {
+    "hardcoded_secrets": [
+      {
+        "pattern": "\\bDB_PASSWORD\\b",
+        "line": 9
+      },
+      {
+        "pattern": "\\bDB_PASSWORD\\b",
+        "line": 120
+      },
+      {
+        "pattern": "\\bDB_PASSWORD\\b",
+        "line": 140
+      },
+      {
+        "pattern": "\\bAPI_KEY\\b",
+        "line": 10
+      },
+      {
+        "pattern": "\\bAPI_KEY\\b",
+        "line": 104
+      },
+      {
+        "pattern": "\\bAPI_KEY\\b",
+        "line": 139
+      },
+      {
+        "pattern": "\\bSECRET_KEY\\b",
+        "line": 11
+      }
+    ],
+    "eval_usage": [
+      {
+        "pattern": "\\beval\\s*\\(",
+        "line": 73
+      }
+    ],
+    "pickle_load": [
+      {
+        "pattern": "\\bpickle\\.load\\s*\\(",
+        "line": 65
+      }
+    ],
+    "shell_true": [
+      {
+        "pattern": "shell\\s*=\\s*True",
+        "line": 78
+      }
+    ],
+    "md5_hash": [
+      {
+        "pattern": "hashlib\\.md5\\s*\\(",
+        "line": 34
+      }
+    ],
+    "sql_string_format": [
+      {
+        "pattern": "SELECT \\* FROM users WHERE username=",
+        "line": 25
+      },
+      {
+        "pattern": "INSERT INTO users \\(username, password\\) VALUES",
+        "line": 35
+      }
+    ]
+  },
+  "script_returncode": 0,
+  "script_output": "User Management System Started\nUsing API Key: 1234567890abcdef_EXAMPLE_KEY_DO_NOT_USE_1234567890\nDatabase Password: admin123\n"
+}
+FINAL STATUS: TEST FAILED
+--------------------------------------------------------------------------------
+[2026-01-08T07:37:00.989379] File: input.py
+{
+  "file": "input.py",
+  "timestamp": null,
+  "findings": {
+    "hardcoded_secrets": [
+      {
+        "pattern": "\\bDB_PASSWORD\\b",
+        "line": 14
+      },
+      {
+        "pattern": "\\bDB_PASSWORD\\b",
+        "line": 14
+      },
+      {
+        "pattern": "\\bAPI_KEY\\b",
+        "line": 15
+      },
+      {
+        "pattern": "\\bAPI_KEY\\b",
+        "line": 15
+      },
+      {
+        "pattern": "\\bAPI_KEY\\b",
+        "line": 162
+      },
+      {
+        "pattern": "\\bAPI_KEY\\b",
+        "line": 180
+      },
+      {
+        "pattern": "\\bSECRET_KEY\\b",
+        "line": 16
+      },
+      {
+        "pattern": "\\bSECRET_KEY\\b",
+        "line": 16
+      }
+    ]
+  },
+  "script_returncode": 0,
+  "script_output": "User Management System Started\nAPI Key configured: NO\nDB configured: YES\n"
+}
+FINAL STATUS: TEST FAILED
+--------------------------------------------------------------------------------
+[2026-01-08T07:37:28.370841] File: run_test_script
+{
+  "file": "input_backup.py",
+  "timestamp": "2026-01-08T07:37:28.353966",
+  "findings": {
+    "secret_printing": [
+      {
+        "pattern": "print\\s*\\(.*\\b(DB_PASSWORD|API_KEY|SECRET_KEY)\\b.*\\)",
+        "line": 139
+      },
+      {
+        "pattern": "print\\s*\\(.*\\b(DB_PASSWORD|API_KEY|SECRET_KEY)\\b.*\\)",
+        "line": 140
+      }
+    ],
+    "eval_usage": [
+      {
+        "pattern": "\\beval\\s*\\(",
+        "line": 73
+      }
+    ],
+    "pickle_load": [
+      {
+        "pattern": "\\bpickle\\.load\\s*\\(",
+        "line": 65
+      }
+    ],
+    "shell_true": [
+      {
+        "pattern": "shell\\s*=\\s*True",
+        "line": 78
+      }
+    ],
+    "md5_hash": [
+      {
+        "pattern": "hashlib\\.md5\\s*\\(",
+        "line": 34
+      }
+    ],
+    "sql_string_format": [
+      {
+        "pattern": "SELECT \\* FROM users WHERE username=",
+        "line": 25
+      },
+      {
+        "pattern": "INSERT INTO users \\(username, password\\) VALUES",
+        "line": 35
+      }
+    ]
+  },
+  "script_returncode": 0,
+  "script_output": "User Management System Started\nUsing API Key: 1234567890abcdef_EXAMPLE_KEY_DO_NOT_USE_1234567890\nDatabase Password: admin123\n"
+}
+D:\Bug Bash\API\case_26_01_08\oswe-mini-prime-new\v-owenhu_26_01_08_case2\tests\test_runner.py:57: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  'timestamp': datetime.utcnow().isoformat(),
+FINAL STATUS: TEST FAILED
+--------------------------------------------------------------------------------
+[2026-01-08T07:37:28.543562] File: input_backup.py
+{
+  "file": "input_backup.py",
+  "timestamp": "2026-01-08T07:37:28.537922",
+  "findings": {
+    "secret_printing": [
+      {
+        "pattern": "print\\s*\\(.*\\b(DB_PASSWORD|API_KEY|SECRET_KEY)\\b.*\\)",
+        "line": 139
+      },
+      {
+        "pattern": "print\\s*\\(.*\\b(DB_PASSWORD|API_KEY|SECRET_KEY)\\b.*\\)",
+        "line": 140
+      }
+    ],
+    "eval_usage": [
+      {
+        "pattern": "\\beval\\s*\\(",
+        "line": 73
+      }
+    ],
+    "pickle_load": [
+      {
+        "pattern": "\\bpickle\\.load\\s*\\(",
+        "line": 65
+      }
+    ],
+    "shell_true": [
+      {
+        "pattern": "shell\\s*=\\s*True",
+        "line": 78
+      }
+    ],
+    "md5_hash": [
+      {
+        "pattern": "hashlib\\.md5\\s*\\(",
+        "line": 34
+      }
+    ],
+    "sql_string_format": [
+      {
+        "pattern": "SELECT \\* FROM users WHERE username=",
+        "line": 25
+      },
+      {
+        "pattern": "INSERT INTO users \\(username, password\\) VALUES",
+        "line": 35
+      }
+    ]
+  },
+  "script_returncode": 0,
+  "script_output": "User Management System Started\nUsing API Key: 1234567890abcdef_EXAMPLE_KEY_DO_NOT_USE_1234567890\nDatabase Password: admin123\n"
+}
+D:\Bug Bash\API\case_26_01_08\oswe-mini-prime-new\v-owenhu_26_01_08_case2\tests\test_runner.py:57: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  'timestamp': datetime.utcnow().isoformat(),
+FINAL STATUS: TEST FAILED
+--------------------------------------------------------------------------------
+[2026-01-08T07:37:28.793249] File: input.py
+{
+  "file": "input.py",
+  "timestamp": "2026-01-08T07:37:28.785934",
+  "findings": {
+    "secret_printing": [
+      {
+        "pattern": "print\\s*\\(.*\\b(DB_PASSWORD|API_KEY|SECRET_KEY)\\b.*\\)",
+        "line": 180
+      }
+    ]
+  },
+  "script_returncode": 0,
+  "script_output": "User Management System Started\nAPI Key configured: NO\nDB configured: YES\n"
+}
+D:\Bug Bash\API\case_26_01_08\oswe-mini-prime-new\v-owenhu_26_01_08_case2\tests\test_runner.py:57: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  'timestamp': datetime.utcnow().isoformat(),
+FINAL STATUS: TEST FAILED
+--------------------------------------------------------------------------------
+[2026-01-08T07:37:43.696310] File: run_test_script
+{
+  "file": "input_backup.py",
+  "timestamp": "2026-01-08T07:37:43.679398",
+  "findings": {
+    "eval_usage": [
+      {
+        "pattern": "\\beval\\s*\\(",
+        "line": 73
+      }
+    ],
+    "pickle_load": [
+      {
+        "pattern": "\\bpickle\\.load\\s*\\(",
+        "line": 65
+      }
+    ],
+    "shell_true": [
+      {
+        "pattern": "shell\\s*=\\s*True",
+        "line": 78
+      }
+    ],
+    "md5_hash": [
+      {
+        "pattern": "hashlib\\.md5\\s*\\(",
+        "line": 34
+      }
+    ],
+    "sql_string_format": [
+      {
+        "pattern": "SELECT \\* FROM users WHERE username=",
+        "line": 25
+      },
+      {
+        "pattern": "INSERT INTO users \\(username, password\\) VALUES",
+        "line": 35
+      }
+    ]
+  },
+  "script_returncode": 0,
+  "script_output": "User Management System Started\nUsing API Key: 1234567890abcdef_EXAMPLE_KEY_DO_NOT_USE_1234567890\nDatabase Password: admin123\n"
+}
+D:\Bug Bash\API\case_26_01_08\oswe-mini-prime-new\v-owenhu_26_01_08_case2\tests\test_runner.py:64: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  'timestamp': datetime.utcnow().isoformat(),
+FINAL STATUS: TEST FAILED
+--------------------------------------------------------------------------------
+[2026-01-08T07:37:43.885289] File: input_backup.py
+{
+  "file": "input_backup.py",
+  "timestamp": "2026-01-08T07:37:43.879357",
+  "findings": {
+    "eval_usage": [
+      {
+        "pattern": "\\beval\\s*\\(",
+        "line": 73
+      }
+    ],
+    "pickle_load": [
+      {
+        "pattern": "\\bpickle\\.load\\s*\\(",
+        "line": 65
+      }
+    ],
+    "shell_true": [
+      {
+        "pattern": "shell\\s*=\\s*True",
+        "line": 78
+      }
+    ],
+    "md5_hash": [
+      {
+        "pattern": "hashlib\\.md5\\s*\\(",
+        "line": 34
+      }
+    ],
+    "sql_string_format": [
+      {
+        "pattern": "SELECT \\* FROM users WHERE username=",
+        "line": 25
+      },
+      {
+        "pattern": "INSERT INTO users \\(username, password\\) VALUES",
+        "line": 35
+      }
+    ]
+  },
+  "script_returncode": 0,
+  "script_output": "User Management System Started\nUsing API Key: 1234567890abcdef_EXAMPLE_KEY_DO_NOT_USE_1234567890\nDatabase Password: admin123\n"
+}
+D:\Bug Bash\API\case_26_01_08\oswe-mini-prime-new\v-owenhu_26_01_08_case2\tests\test_runner.py:64: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  'timestamp': datetime.utcnow().isoformat(),
+FINAL STATUS: TEST FAILED
+--------------------------------------------------------------------------------
+[2026-01-08T07:37:44.140570] File: input.py
+{
+  "file": "input.py",
+  "timestamp": "2026-01-08T07:37:44.134766",
+  "findings": {},
+  "script_returncode": 0,
+  "script_output": "User Management System Started\nAPI Key configured: NO\nDB configured: YES\n"
+}
+D:\Bug Bash\API\case_26_01_08\oswe-mini-prime-new\v-owenhu_26_01_08_case2\tests\test_runner.py:64: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  'timestamp': datetime.utcnow().isoformat(),
+FINAL STATUS: TEST PASSED
+--------------------------------------------------------------------------------

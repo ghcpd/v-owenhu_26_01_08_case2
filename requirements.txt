@@ -1,0 +1,3 @@
+# No external dependencies required; uses Python standard library.
+# If you add packages, list them here, e.g.:
+# bcrypt
