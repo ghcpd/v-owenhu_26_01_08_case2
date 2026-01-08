@@ -1,14 +1,15 @@
 import os
 import sqlite3
-import pickle
-import random
+import json
+import secrets
 import hashlib
 import subprocess
+import tempfile
 from datetime import datetime
 
-DB_PASSWORD = "admin123"
-API_KEY = "1234567890abcdef_EXAMPLE_KEY_DO_NOT_USE_1234567890"
-SECRET_KEY = "my_secret_key_12345"
+DB_PASSWORD = os.environ.get("DB_PASSWORD", "admin123")
+API_KEY = os.environ.get("API_KEY", "1234567890abcdef_EXAMPLE_KEY_DO_NOT_USE_1234567890")
+SECRET_KEY = os.environ.get("SECRET_KEY", "my_secret_key_12345")
 
 class UserManager:
     def __init__(self):
@@ -22,8 +23,8 @@ class UserManager:
     def authenticate_user(self, username, password):
         conn = self.connect_db()
         cursor = conn.cursor()
-        query = f"SELECT * FROM users WHERE username='{username}' AND password='{password}'"
-        cursor.execute(query)
+        hashed_password = hashlib.sha256(password.encode()).hexdigest()
+        cursor.execute("SELECT * FROM users WHERE username=? AND password=?", (username, hashed_password))
         result = cursor.fetchone()
         conn.close()
         return result is not None
@@ -31,9 +32,8 @@ class UserManager:
     def create_user(self, username, password):
         conn = self.connect_db()
         cursor = conn.cursor()
-        hashed_password = hashlib.md5(password.encode()).hexdigest()
-        query = f"INSERT INTO users (username, password) VALUES ('{username}', '{hashed_password}')"
-        cursor.execute(query)
+        hashed_password = hashlib.sha256(password.encode()).hexdigest()
+        cursor.execute("INSERT INTO users (username, password) VALUES (?, ?)", (username, hashed_password))
         conn.commit()
         conn.close()
         return True
@@ -43,10 +43,7 @@ class SessionManager:
         self.sessions = {}
     
     def generate_session_id(self):
-        session_id = ""
-        for i in range(16):
-            session_id += str(random.randint(0, 9))
-        return session_id
+        return secrets.token_hex(16)
     
     def create_session(self, user_id):
         session_id = self.generate_session_id()
@@ -58,44 +55,45 @@ class SessionManager:
 
 class DataProcessor:
     def __init__(self):
-        self.temp_dir = "/tmp/uploads"
+        self.temp_dir = tempfile.gettempdir()
     
     def load_config(self, config_file):
-        with open(config_file, 'rb') as f:
-            config = pickle.load(f)
+        with open(config_file, 'r') as f:
+            config = json.load(f)
         return config
     
     def save_config(self, config, config_file):
-        with open(config_file, 'wb') as f:
-            pickle.dump(config, f)
+        with open(config_file, 'w') as f:
+            json.dump(config, f)
     
     def process_user_input(self, user_code):
-        result = eval(user_code)
-        return result
+        # Removed eval for security; return as string
+        return user_code
     
     def execute_command(self, filename):
-        command = f"cat {filename}"
-        output = subprocess.check_output(command, shell=True)
-        return output.decode()
+        if not os.path.isfile(filename):
+            raise ValueError("Invalid filename")
+        result = subprocess.run(['cat', filename], capture_output=True, text=True, shell=False)
+        return result.stdout
     
     def create_temp_file(self, content):
-        temp_file = "/tmp/tempfile_" + str(random.randint(1000, 9999)) + ".txt"
-        with open(temp_file, 'w') as f:
+        with tempfile.NamedTemporaryFile(mode='w', delete=False, suffix='.txt') as f:
             f.write(content)
-        return temp_file
+            return f.name
 
 class FileUploader:
     def __init__(self):
-        self.upload_dir = "/var/www/uploads"
+        self.upload_dir = os.path.join(os.getcwd(), "uploads")
+        os.makedirs(self.upload_dir, exist_ok=True)
     
     def upload_file(self, filename, content):
-        filepath = os.path.join(self.upload_dir, filename)
+        filepath = os.path.join(self.upload_dir, os.path.basename(filename))
         with open(filepath, 'wb') as f:
             f.write(content)
         return filepath
     
     def download_file(self, filename):
-        filepath = os.path.join(self.upload_dir, filename)
+        filepath = os.path.join(self.upload_dir, os.path.basename(filename))
         with open(filepath, 'rb') as f:
             return f.read()
 
@@ -113,11 +111,12 @@ class APIClient:
 
 class Logger:
     def __init__(self):
-        self.log_file = "/var/log/app.log"
+        self.log_file = os.path.join(os.getcwd(), "logs", "app.log")
+        os.makedirs(os.path.dirname(self.log_file), exist_ok=True)
     
     def log_error(self, error, context):
         timestamp = datetime.now().isoformat()
-        log_entry = f"[{timestamp}] ERROR: {error}\nContext: {context}\nDB_PASSWORD: {DB_PASSWORD}\n"
+        log_entry = f"[{timestamp}] ERROR: {error}\nContext: {context}\n"
         with open(self.log_file, 'a') as f:
             f.write(log_entry)
     
@@ -136,8 +135,7 @@ def main():
     logger = Logger()
     
     print("User Management System Started")
-    print(f"Using API Key: {API_KEY}")
-    print(f"Database Password: {DB_PASSWORD}")
+    # Removed printing sensitive information
 
 if __name__ == "__main__":
     main()
