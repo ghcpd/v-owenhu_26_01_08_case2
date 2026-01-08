@@ -1,0 +1,82 @@
+[2026-01-08T07:44:44.799095] FILE: D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\input_backup.py
+COMMAND: D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\.venv\Scripts\python.exe D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\tests\run_tests_for_file.py D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\input_backup.py
+OUTPUT:
+SMOKE TESTS PASSED for D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\input_backup.py
+STATUS: TEST PASSED
+---
+[2026-01-08T07:44:45.016108] FILE: D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\input.py
+COMMAND: D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\.venv\Scripts\python.exe D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\tests\run_tests_for_file.py D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\input.py
+OUTPUT:
+SMOKE TESTS PASSED for D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\input.py
+STATUS: TEST PASSED
+---
+[2026-01-08T07:44:45.408632] FILE: D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\run_test.bat
+COMMAND: D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\run_test.bat
+OUTPUT:
+Running tests for input_backup.py
+SMOKE TESTS PASSED for input_backup.py
+Running tests for input.py
+ERROR importing input.py: No module named 'bcrypt'
+Tests failed for input.py
+One or more tests failed
+Traceback (most recent call last):
+  File "D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\tests\run_tests_for_file.py", line 17, in run_tests
+    module = load_module_from_path(path, 'target_module')
+  File "D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\tests\run_tests_for_file.py", line 11, in load_module_from_path
+    loader.exec_module(module)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 762, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "input.py", line 5, in <module>
+    import bcrypt
+ModuleNotFoundError: No module named 'bcrypt'
+STATUS: TEST FAILED
+---
+[2026-01-08T07:45:05.409121] FILE: D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\input_backup.py
+COMMAND: D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\.venv\Scripts\python.exe D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\tests\run_tests_for_file.py D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\input_backup.py
+OUTPUT:
+SMOKE TESTS PASSED for D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\input_backup.py
+STATUS: TEST PASSED
+---
+[2026-01-08T07:45:05.577131] FILE: D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\input.py
+COMMAND: D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\.venv\Scripts\python.exe D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\tests\run_tests_for_file.py D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\input.py
+OUTPUT:
+SMOKE TESTS PASSED for D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\input.py
+STATUS: TEST PASSED
+---
+[2026-01-08T07:45:05.669999] FILE: D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\run_test.bat
+COMMAND: D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\run_test.bat
+OUTPUT:
+Running tests for input_backup.py
+Tests failed for input_backup.py
+Running tests for input.py
+Tests failed for input.py
+One or more tests failed
+'D:\Bug' is not recognized as an internal or external command,
+operable program or batch file.
+'D:\Bug' is not recognized as an internal or external command,
+operable program or batch file.
+STATUS: TEST FAILED
+---
+[2026-01-08T07:45:21.814288] FILE: D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\input_backup.py
+COMMAND: D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\.venv\Scripts\python.exe D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\tests\run_tests_for_file.py D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\input_backup.py
+OUTPUT:
+SMOKE TESTS PASSED for D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\input_backup.py
+STATUS: TEST PASSED
+---
+[2026-01-08T07:45:21.979051] FILE: D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\input.py
+COMMAND: D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\.venv\Scripts\python.exe D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\tests\run_tests_for_file.py D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\input.py
+OUTPUT:
+SMOKE TESTS PASSED for D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\input.py
+STATUS: TEST PASSED
+---
+[2026-01-08T07:45:22.371453] FILE: D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\run_test.bat
+COMMAND: D:\Bug Bash\API\case_26_01_08\oswe-mini-secondary\v-owenhu_26_01_08_case2\run_test.bat
+OUTPUT:
+Running tests for input_backup.py
+SMOKE TESTS PASSED for input_backup.py
+Running tests for input.py
+SMOKE TESTS PASSED for input.py
+All tests passed
+STATUS: TEST PASSED
+---

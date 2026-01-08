@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -e
+ROOT_DIR="$(cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd)"
+python -m pip install --upgrade pip
+pip install -r "${ROOT_DIR}/requirements.txt"
+echo "Setup complete."
