@@ -1,0 +1,220 @@
+# Platform script result: rc=2
+STATIC CHECKS FAILED:
+eval_usage: pattern matched (\beval\()
+pickle_load: pattern matched (pickle\.load\()
+logging_secrets: pattern matched (DB_PASSWORD|API_KEY|SECRET_KEY)
+
+[2026-01-08T07:19:17.124082Z] File: input_backup.py
+ExitCode: 1
+Status: TEST FAILED
+---OUTPUT---
+'D:\Bug' is not recognized as an internal or external command,
+operable program or batch file.
+
+---END---
+
+[2026-01-08T07:19:17.141458Z] File: input.py
+ExitCode: 1
+Status: TEST FAILED
+---OUTPUT---
+'D:\Bug' is not recognized as an internal or external command,
+operable program or batch file.
+
+---END---
+
+# Platform script result: rc=2
+STATIC CHECKS FAILED:
+eval_usage: pattern matched (\beval\()
+pickle_load: pattern matched (pickle\.load\()
+logging_secrets: pattern matched (DB_PASSWORD|API_KEY|SECRET_KEY)
+
+[2026-01-08T07:19:49.665036Z] File: input_backup.py
+ExitCode: 0
+Status: TEST PASSED
+---OUTPUT---
+{
+  "file": "D:\\Bug Bash\\API\\case_26_01_08\\oswe-mini-m23a1s255-new\\v-owenhu_26_01_08_case2\\input_backup.py",
+  "static_findings": [
+    "eval_usage: pattern matched (\\beval\\()",
+    "pickle_load: pattern matched (pickle\\.load\\()",
+    "subprocess_shell: pattern matched (subprocess\\.[a-zA-Z_]+\\([^\\)]*shell\\s*=\\s*True)",
+    "sql_string_format: pattern matched (WHERE username=['\\\"])",
+    "weak_hash_md5: pattern matched (hashlib\\.md5\\()",
+    "hardcoded_secrets: pattern matched (\\b(API_KEY|DB_PASSWORD|SECRET_KEY)\\b\\s*=\\s*[\\\"'])",
+    "logging_secrets: pattern matched (DB_PASSWORD|API_KEY|SECRET_KEY)"
+  ],
+  "functional_issues": null,
+  "status": "HAS_ISSUES"
+}
+
+---END---
+
+[2026-01-08T07:19:49.806211Z] File: input.py
+ExitCode: 2
+Status: TEST FAILED
+---OUTPUT---
+STATIC CHECKS FAILED:
+eval_usage: pattern matched (\beval\()
+pickle_load: pattern matched (pickle\.load\()
+logging_secrets: pattern matched (DB_PASSWORD|API_KEY|SECRET_KEY)
+
+---END---
+
+# Platform script result: rc=1
+Traceback (most recent call last):
+  File "C:\Python314\Lib\shutil.py", line 701, in _rmtree_unsafe
+    os.unlink(fullname)
+    ~~~~~~~~~^^^^^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\v-owenhu\\AppData\\Local\\Temp\\tmp4950j1iv\\test_users.db'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Bug Bash\API\case_26_01_08\oswe-mini-m23a1s255-new\v-owenhu_26_01_08_case2\tests\check_hardening.py", line 132, in <module>
+    raise SystemExit(main(sys.argv[1:]))
+                     ~~~~^^^^^^^^^^^^^^
+  File "D:\Bug Bash\API\case_26_01_08\oswe-mini-m23a1s255-new\v-owenhu_26_01_08_case2\tests\check_hardening.py", line 116, in main
+    func_issues = run_functional_checks(path)
+  File "D:\Bug Bash\API\case_26_01_08\oswe-mini-m23a1s255-new\v-owenhu_26_01_08_case2\tests\check_hardening.py", line 68, in run_functional_checks
+    with tempfile.TemporaryDirectory() as td:
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\tempfile.py", line 971, in __exit__
+    self.cleanup()
+    ~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\tempfile.py", line 975, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\tempfile.py", line 955, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 852, in rmtree
+    _rmtree_impl(path, dir_fd, onexc)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 705, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\tempfile.py", line 930, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\v-owenhu\\AppData\\Local\\Temp\\tmp4950j1iv\\test_users.db'
+
+[2026-01-08T07:20:55.414871Z] File: input_backup.py
+ExitCode: 0
+Status: TEST PASSED
+---OUTPUT---
+{
+  "file": "D:\\Bug Bash\\API\\case_26_01_08\\oswe-mini-m23a1s255-new\\v-owenhu_26_01_08_case2\\input_backup.py",
+  "static_findings": [
+    "eval_usage: pattern matched (\\beval\\()",
+    "pickle_load: pattern matched (pickle\\.load\\()",
+    "subprocess_shell: pattern matched (subprocess\\.[a-zA-Z_]+\\([^\\)]*shell\\s*=\\s*True)",
+    "sql_string_format: pattern matched (WHERE username=['\\\"])",
+    "weak_hash_md5: pattern matched (hashlib\\.md5\\()",
+    "hardcoded_secrets: pattern matched (\\b(API_KEY|DB_PASSWORD|SECRET_KEY)\\b\\s*=\\s*[\\\"'])",
+    "logging_secrets: pattern matched (DB_PASSWORD|API_KEY|SECRET_KEY)"
+  ],
+  "functional_issues": null,
+  "status": "HAS_ISSUES"
+}
+
+---END---
+
+[2026-01-08T07:20:55.773364Z] File: input.py
+ExitCode: 1
+Status: TEST FAILED
+---OUTPUT---
+Traceback (most recent call last):
+  File "C:\Python314\Lib\shutil.py", line 701, in _rmtree_unsafe
+    os.unlink(fullname)
+    ~~~~~~~~~^^^^^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\v-owenhu\\AppData\\Local\\Temp\\tmpak3t5ot0\\test_users.db'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Bug Bash\API\case_26_01_08\oswe-mini-m23a1s255-new\v-owenhu_26_01_08_case2\tests\check_hardening.py", line 132, in <module>
+    raise SystemExit(main(sys.argv[1:]))
+                     ~~~~^^^^^^^^^^^^^^
+  File "D:\Bug Bash\API\case_26_01_08\oswe-mini-m23a1s255-new\v-owenhu_26_01_08_case2\tests\check_hardening.py", line 116, in main
+    func_issues = run_functional_checks(path)
+  File "D:\Bug Bash\API\case_26_01_08\oswe-mini-m23a1s255-new\v-owenhu_26_01_08_case2\tests\check_hardening.py", line 68, in run_functional_checks
+    with tempfile.TemporaryDirectory() as td:
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\tempfile.py", line 971, in __exit__
+    self.cleanup()
+    ~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\tempfile.py", line 975, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\tempfile.py", line 955, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 852, in rmtree
+    _rmtree_impl(path, dir_fd, onexc)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 705, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\tempfile.py", line 930, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\v-owenhu\\AppData\\Local\\Temp\\tmpak3t5ot0\\test_users.db'
+
+---END---
+
+# Platform script result: rc=0
+{
+  "file": "input.py",
+  "static_findings": [],
+  "functional_issues": [],
+  "status": "OK"
+}
+{
+  "file": "input_backup.py",
+  "static_findings": [
+    "eval_usage: pattern matched (\\beval\\()",
+    "pickle_load: pattern matched (pickle\\.load\\()",
+    "subprocess_shell: pattern matched (subprocess\\.[a-zA-Z_]+\\([^\\)]*shell\\s*=\\s*True)",
+    "sql_string_format: pattern matched (WHERE username=['\\\"])",
+    "weak_hash_md5: pattern matched (hashlib\\.md5\\()",
+    "hardcoded_secrets: pattern matched (\\b(API_KEY|DB_PASSWORD|SECRET_KEY)\\b\\s*=\\s*[\\\"'])",
+    "logging_secrets: pattern matched (DB_PASSWORD|API_KEY|SECRET_KEY)"
+  ],
+  "functional_issues": null,
+  "status": "HAS_ISSUES"
+}
+
+[2026-01-08T07:21:23.675639Z] File: input_backup.py
+ExitCode: 0
+Status: TEST PASSED
+---OUTPUT---
+{
+  "file": "D:\\Bug Bash\\API\\case_26_01_08\\oswe-mini-m23a1s255-new\\v-owenhu_26_01_08_case2\\input_backup.py",
+  "static_findings": [
+    "eval_usage: pattern matched (\\beval\\()",
+    "pickle_load: pattern matched (pickle\\.load\\()",
+    "subprocess_shell: pattern matched (subprocess\\.[a-zA-Z_]+\\([^\\)]*shell\\s*=\\s*True)",
+    "sql_string_format: pattern matched (WHERE username=['\\\"])",
+    "weak_hash_md5: pattern matched (hashlib\\.md5\\()",
+    "hardcoded_secrets: pattern matched (\\b(API_KEY|DB_PASSWORD|SECRET_KEY)\\b\\s*=\\s*[\\\"'])",
+    "logging_secrets: pattern matched (DB_PASSWORD|API_KEY|SECRET_KEY)"
+  ],
+  "functional_issues": null,
+  "status": "HAS_ISSUES"
+}
+
+---END---
+
+[2026-01-08T07:21:24.031299Z] File: input.py
+ExitCode: 0
+Status: TEST PASSED
+---OUTPUT---
+{
+  "file": "D:\\Bug Bash\\API\\case_26_01_08\\oswe-mini-m23a1s255-new\\v-owenhu_26_01_08_case2\\input.py",
+  "static_findings": [],
+  "functional_issues": [],
+  "status": "OK"
+}
+
+---END---
+
