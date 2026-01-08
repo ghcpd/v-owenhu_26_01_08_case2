@@ -1,0 +1,107 @@
+{
+  "file": "input.py",
+  "generated_at": "2026-01-08T00:00:00Z",
+  "summary": "Security hardening report: applied preventive improvements to avoid insecure defaults and patterns.",
+  "issues": [
+    {
+      "id": "I001",
+      "title": "Hard-coded secrets and credentials",
+      "severity": "HIGH",
+      "description": "API keys, database passwords and other secrets were stored in source code constants (e.g. API_KEY, DB_PASSWORD, SECRET_KEY).",
+      "risk": "Committing secrets to source increases risk of leakage and misuse in all environments.",
+      "recommendation": "Move secrets and environment-specific configuration into environment variables or a secrets manager. Never print secrets to stdout or logs.",
+      "changes_made": "Removed hard-coded secrets, added environment-driven configuration (APP_API_KEY, APP_SECRET_KEY, APP_DB_PATH) and stopped printing secrets.",
+      "references": ["OWASP ASVS - 2.6", "12-factor app - config"]
+    },
+    {
+      "id": "I002",
+      "title": "SQL injection / unsafe SQL construction",
+      "severity": "HIGH",
+      "description": "SQL queries were constructed via Python f-strings with direct insertion of user-supplied values.",
+      "risk": "Remote or local attackers could manipulate input to alter queries or access data.",
+      "recommendation": "Use parameterized queries (prepared statements) and initialize the schema safely.",
+      "changes_made": "Replaced string interpolation with parameterized queries and added a safe DB initialization routine that creates the users table if missing.",
+      "references": ["OWASP SQL Injection Prevention", "PEP 249 - parameterized queries"]
+    },
+    {
+      "id": "I003",
+      "title": "Weak password hashing (MD5) and inconsistent authentication",
+      "severity": "HIGH",
+      "description": "Passwords were hashed with MD5 when created, but authentication compared raw strings; MD5 is cryptographically unsuitable.",
+      "risk": "Weak hashing allows offline password cracking; inconsistent logic may lead to authentication failures.",
+      "recommendation": "Use a modern KDF (PBKDF2, bcrypt, scrypt, Argon2) with a random salt and verify correctly.",
+      "changes_made": "Implemented PBKDF2-HMAC-SHA256 with per-user salt and verification routines (no external deps).",
+      "references": ["OWASP Password Storage Cheat Sheet"]
+    },
+    {
+      "id": "I004",
+      "title": "Unsafe deserialization (pickle)",
+      "severity": "MEDIUM",
+      "description": "Configuration was loaded via pickle.load, which executes arbitrary code when deserializing untrusted input.",
+      "risk": "An attacker who controls a .pkl file can achieve remote code execution when the file is loaded.",
+      "recommendation": "Use JSON or another safe, explicit serialization format and validate the input schema.",
+      "changes_made": "Replaced pickle-based config load/save with JSON and basic validation (only .json allowed).",
+      "references": ["OWASP - Insecure Deserialization"]
+    },
+    {
+      "id": "I005",
+      "title": "Arbitrary code execution via eval()",
+      "severity": "HIGH",
+      "description": "The code evaluated user-supplied strings with eval(), allowing arbitrary code execution.",
+      "risk": "Remote or local attackers can execute arbitrary code in the process context.",
+      "recommendation": "Do not use eval/exec on untrusted input; use safe parsing (ast.literal_eval) or explicit interpreters.",
+      "changes_made": "Replaced eval() with ast.literal_eval to only accept Python literal structures.",
+      "references": ["OWASP - Injection"]
+    },
+    {
+      "id": "I006",
+      "title": "Use of shell=True and shell commands for file reads",
+      "severity": "MEDIUM",
+      "description": "The code used subprocess.check_output with shell=True to run 'cat <filename>' to read files.",
+      "risk": "If user-controlled input reached the shell command it could be abused; shell usage also reduces portability.",
+      "recommendation": "Avoid spawning shells for simple file IO; use Python file APIs or subprocess with argument lists and no shell.",
+      "changes_made": "Replaced shell invocation with direct, safe file reads using pathlib.read_text().",
+      "references": ["Python subprocess security"]
+    },
+    {
+      "id": "I007",
+      "title": "Predictable temporary filenames",
+      "severity": "LOW",
+      "description": "Temporary files were created with predictable names in /tmp, enabling race conditions and information disclosure.",
+      "risk": "Local attackers could perform symlink/race attacks or guess file locations.",
+      "recommendation": "Use tempfile.NamedTemporaryFile or tempfile.mkdtemp to create safe, unique temporary files.",
+      "changes_made": "create_temp_file now uses tempfile.NamedTemporaryFile in an application-controlled temp directory.",
+      "references": ["Secure Temporary File Creation"]
+    },
+    {
+      "id": "I008",
+      "title": "Path traversal and hard-coded upload/log paths",
+      "severity": "MEDIUM",
+      "description": "Upload and log directories were absolute, Unix-specific, and filenames were not sanitized.",
+      "risk": "Path traversal and platform incompatibility; files could be written outside intended directories.",
+      "recommendation": "Sanitize filenames (basename), make directories configurable via environment, and create them with safe permissions.",
+      "changes_made": "Made upload and log dirs configurable, sanitized filenames with os.path.basename, and ensured directories are created.",
+      "references": ["Path traversal prevention"]
+    },
+    {
+      "id": "I009",
+      "title": "Insecure session id generation",
+      "severity": "MEDIUM",
+      "description": "Session IDs were pseudo-random decimal strings generated with random.randint.",
+      "risk": "Predictable sessions allow session fixation or guessing attacks.",
+      "recommendation": "Use the secrets module (token_urlsafe) or other cryptographically-strong generators.",
+      "changes_made": "SessionManager now uses secrets.token_urlsafe(32) to generate unpredictable session identifiers.",
+      "references": ["Python secrets module documentation"]
+    },
+    {
+      "id": "I010",
+      "title": "Logging secrets and printing sensitive values",
+      "severity": "HIGH",
+      "description": "Code logged DB_PASSWORD and printed API keys to stdout.",
+      "risk": "Logs and console output can leak sensitive information to unexpected recipients.",
+      "recommendation": "Never print or log secrets. Log only non-sensitive status and mask any required identifiers.",
+      "changes_made": "Removed secrets from logs/prints and implemented a logger that avoids writing secrets.",
+      "references": ["Logging best practices"]
+    }
+  ]
+}

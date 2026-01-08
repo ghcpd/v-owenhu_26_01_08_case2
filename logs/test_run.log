@@ -1,0 +1,38 @@
+[2026-01-08T07:27:55.398936] FILE: platform_test_script
+OUTPUT:
+User Management System Started
+Using API Key: 1234567890abcdef_EXAMPLE_KEY_DO_NOT_USE_1234567890
+Database Password: admin123
+D:\Bug Bash\API\case_26_01_08\oswe-mini-m23a3s430\v-owenhu_26_01_08_case2\input.py:85: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  (username, hashed, datetime.utcnow().isoformat()))
+D:\Bug Bash\API\case_26_01_08\oswe-mini-m23a3s430\v-owenhu_26_01_08_case2\input.py:218: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  ts = datetime.utcnow().isoformat()
+User Management System Started
+Database path: users.db
+Upload directory: D:\Bug Bash\API\case_26_01_08\oswe-mini-m23a3s430\v-owenhu_26_01_08_case2\uploads
+API key configured:  False
+All tests completed successfully
+
+RESULT: TEST PASSED
+---
+[2026-01-08T07:27:55.496471] FILE: input_backup.py
+OUTPUT:
+User Management System Started
+Using API Key: 1234567890abcdef_EXAMPLE_KEY_DO_NOT_USE_1234567890
+Database Password: admin123
+
+RESULT: TEST PASSED
+---
+[2026-01-08T07:27:55.682265] FILE: input.py
+OUTPUT:
+D:\Bug Bash\API\case_26_01_08\oswe-mini-m23a3s430\v-owenhu_26_01_08_case2\input.py:85: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  (username, hashed, datetime.utcnow().isoformat()))
+D:\Bug Bash\API\case_26_01_08\oswe-mini-m23a3s430\v-owenhu_26_01_08_case2\input.py:218: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  ts = datetime.utcnow().isoformat()
+User Management System Started
+Database path: users.db
+Upload directory: D:\Bug Bash\API\case_26_01_08\oswe-mini-m23a3s430\v-owenhu_26_01_08_case2\uploads
+API key configured:  False
+
+RESULT: TEST PASSED
+---
