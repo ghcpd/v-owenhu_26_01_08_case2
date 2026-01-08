@@ -1,0 +1,86 @@
+{
+  "summary": "Security hardening report for input.py",
+  "issues": [
+    {
+      "id": "I001",
+      "object": "Hard-coded secrets",
+      "location": "top-level constants",
+      "issue": "DB_PASSWORD, API_KEY, SECRET_KEY were hard-coded in source",
+      "risk": "Secrets in source control can be leaked and rotated with difficulty",
+      "recommendation": "Read secrets from environment variables or a secure secrets store and never print them or log them",
+      "change_made": "Replaced hard-coded secrets with environment variables (DB_PASSWORD, API_KEY, SECRET_KEY). Removed printing of secrets in main."
+    },
+    {
+      "id": "I002",
+      "object": "SQL handling",
+      "location": "UserManager.authenticate_user / create_user",
+      "issue": "Used f-strings and concatenation for SQL queries; potential for SQL injection and inconsistent password handling",
+      "risk": "SQL injection and authentication bypass",
+      "recommendation": "Use parameterized queries and store passwords with a strong hash (bcrypt)",
+      "change_made": "Added DB initialization, used parameterized queries and bcrypt for hashing and verification."
+    },
+    {
+      "id": "I003",
+      "object": "Password hashing",
+      "location": "create_user",
+      "issue": "Used MD5 for password hashing (insecure)",
+      "risk": "Weak hashes can be cracked quickly",
+      "recommendation": "Use bcrypt (or Argon2) with salts and proper cost factor",
+      "change_made": "Replaced MD5 with bcrypt hashing via the bcrypt library."
+    },
+    {
+      "id": "I004",
+      "object": "Session tokens",
+      "location": "SessionManager.generate_session_id",
+      "issue": "Used random.randint to produce numeric session IDs (predictable)",
+      "risk": "Token prediction and session hijacking",
+      "recommendation": "Use secrets.token_urlsafe or similar cryptographically secure token generator",
+      "change_made": "Replaced with secrets.token_urlsafe(32)."
+    },
+    {
+      "id": "I005",
+      "object": "Eval on user input",
+      "location": "DataProcessor.process_user_input",
+      "issue": "Used eval() on user-supplied code",
+      "risk": "Arbitrary code execution",
+      "recommendation": "Use ast.literal_eval for literal parsing or a proper sandboxed approach",
+      "change_made": "Replaced eval() with ast.literal_eval and raising ValueError on invalid input."
+    },
+    {
+      "id": "I006",
+      "object": "Arbitrary shell execution",
+      "location": "DataProcessor.execute_command",
+      "issue": "Built a shell command and executed with shell=True",
+      "risk": "Command injection and remote code execution",
+      "recommendation": "Avoid shell=True; use direct file read or subprocess with list args and input validation",
+      "change_made": "Removed shell execution and added DataProcessor.read_file that safely reads files with size checks."
+    },
+    {
+      "id": "I007",
+      "object": "Pickle config loading",
+      "location": "load_config/save_config",
+      "issue": "Used pickle for config serialization/deserialization",
+      "risk": "Pickle can execute arbitrary code when loading untrusted data",
+      "recommendation": "Use JSON/YAML for configuration or ensure pickle is used only with trusted data",
+      "change_made": "Replaced pickle with JSON for config load/save."
+    },
+    {
+      "id": "I008",
+      "object": "File upload path handling",
+      "location": "FileUploader.upload_file/download_file",
+      "issue": "Used os.path.join with un-sanitized filenames, allowing directory traversal",
+      "risk": "Arbitrary file write/read outside intended directory",
+      "recommendation": "Sanitize filename (basename) and restrict upload directory",
+      "change_made": "Sanitize filename via os.path.basename and default upload dir to a controlled folder, ensure directory exists."
+    },
+    {
+      "id": "I009",
+      "object": "Logging",
+      "location": "Logger.log_error",
+      "issue": "Logs included secrets (DB_PASSWORD) and used manual file writes",
+      "risk": "Sensitive data exposure and no rotation/level control",
+      "recommendation": "Use the logging module with proper handlers and avoid logging secrets",
+      "change_made": "Switched to logging module with FileHandler and masked secret printing."
+    }
+  ]
+}
