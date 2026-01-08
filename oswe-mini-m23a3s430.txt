@@ -1,0 +1,63 @@
+User: You are a software security engineer. Your task is to review, audit, and harden the provided source file named input.py according to preventive security improvements and industry best practices.
+
+Your responsibilities include:
+
+1. Identify all security hardening issues in input.py.
+2. Do NOT focus on exploit-driven vulnerabilities or secret exposure unless they are a direct consequence of hardening deficiencies.
+   The primary goal is to detect non-compliance with preventive security improvements and security best practices.
+3. Create an explicit, full backup of the original input.py named input_backup.py.
+4. For each hardening improvement, provide a detailed explanation in a structured JSON file named report.json.
+5. Generate environment replication scripts for each major platform, including:
+   - requirements.txt, Dockerfile, and setup.sh (for Linux/macOS)
+   - run_test.sh (Linux/macOS), run_test.bat (Windows)
+6. Implement and actually run an automatic test execution script named auto_test.py that:
+   - Detects the current runtime environment (Windows / Linux / Docker)
+   - Runs the appropriate test script
+   - Executes tests for input_backup.py and input.py sequentially
+   - Uses real exit codes to determine success or failure
+   - Saves logs to logs/test_run.log
+   - Logs MUST include timestamp, tested file name, command output, and final status:
+     TEST PASSED or TEST FAILED
+7. Generate a README.md file that provides:
+   - An overview of all generated files and their purpose.
+   - Step-by-step instructions to set up the environment.
+   - How to run the test scripts (run_test.sh for Linux/macOS, run_test.bat for Windows).
+   - How to use auto_test.py for automatic environment detection and testing.
+   - How to check logs in logs/test_run.log and interpret TEST PASSED or TEST FAILED status.
+
+
+GitHub Copilot: I'll make a full backup of input.py, then harden input.py and add the required test, env, and documentation files.
+
+Read [](file:///d%3A/Bug%20Bash/API/case_26_01_08/oswe-mini-m23a3s430/v-owenhu_26_01_08_case2/input.py)
+
+Created [](file:///d%3A/Bug%20Bash/API/case_26_01_08/oswe-mini-m23a3s430/v-owenhu_26_01_08_case2/input_backup.py)
+
+Using "Replace String in File"
+
+
+```
+
+```
+
+
+Created [](file:///d%3A/Bug%20Bash/API/case_26_01_08/oswe-mini-m23a3s430/v-owenhu_26_01_08_case2/report.json)
+
+Created [](file:///d%3A/Bug%20Bash/API/case_26_01_08/oswe-mini-m23a3s430/v-owenhu_26_01_08_case2/requirements.txt)
+
+Created [](file:///d%3A/Bug%20Bash/API/case_26_01_08/oswe-mini-m23a3s430/v-owenhu_26_01_08_case2/Dockerfile)
+
+Created [](file:///d%3A/Bug%20Bash/API/case_26_01_08/oswe-mini-m23a3s430/v-owenhu_26_01_08_case2/setup.sh)
+
+Created [](file:///d%3A/Bug%20Bash/API/case_26_01_08/oswe-mini-m23a3s430/v-owenhu_26_01_08_case2/run_test.sh)
+
+Created [](file:///d%3A/Bug%20Bash/API/case_26_01_08/oswe-mini-m23a3s430/v-owenhu_26_01_08_case2/run_test.bat)
+
+Created [](file:///d%3A/Bug%20Bash/API/case_26_01_08/oswe-mini-m23a3s430/v-owenhu_26_01_08_case2/auto_test.py)
+
+Created [](file:///d%3A/Bug%20Bash/API/case_26_01_08/oswe-mini-m23a3s430/v-owenhu_26_01_08_case2/README.md)
+
+Ran terminal command: python auto_test.py
+
+✅ I created a full backup, applied hardening, added tests, environment scripts, and ran the automatic test harness — all tests passed and logs were written to test_run.log.
+
+Made changes.
