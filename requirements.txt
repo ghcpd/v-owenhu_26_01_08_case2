@@ -1,0 +1,4 @@
+# Python requirements for the hardened application
+# Note: Most libraries are built-in; add external ones if needed
+# For production password hashing, consider adding:
+# bcrypt==4.0.1
